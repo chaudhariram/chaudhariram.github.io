@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a2b">
-  <meta name="description" content="Ram Gopal Chaudhari — Electrical Engineer. Experience, projects, education, and technical skills.">
+  <meta name="description" content="Ram Gopal Chaudhari — Software Engineer. Professional experience and selected projects.">
   <title>Ram Gopal Chaudhari | Portfolio</title>
   <style>
     :root {
@@ -71,7 +71,7 @@
     .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: .86rem; }
     .section-label { color: #8290a4; font-size: .7rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
     .experience-list { display: grid; gap: 16px; }
-    .experience, .project, .education-card, .activity-card {
+    .experience, .project {
       border: 1px solid var(--line);
       border-radius: 17px;
       background: var(--card);
@@ -79,7 +79,7 @@
     }
     .experience { padding: 24px 26px; }
     .experience-top { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
-    .experience h3, .education-card h3 { margin: 0; font-size: 1.08rem; letter-spacing: -.02em; }
+    .experience h3 { margin: 0; font-size: 1.08rem; letter-spacing: -.02em; }
     .company { margin: 3px 0 0; color: #4b5fc0; font-weight: 700; }
     .meta { margin: 2px 0 0; color: var(--muted); font-size: .84rem; }
     .date { flex: 0 0 auto; padding: 5px 10px; border-radius: 99px; background: #eef1ff; color: #4659b9; font-size: .75rem; font-weight: 700; }
@@ -98,19 +98,6 @@
     .project li::marker { color: var(--blue); }
     .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 18px; }
     .tag { padding: 4px 8px; border-radius: 7px; background: #f0f3f8; color: #5b687c; font-size: .68rem; font-weight: 650; }
-    .education-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .education-card { padding: 19px; }
-    .education-card h3 { font-size: .96rem; }
-    .education-card .meta { font-size: .8rem; }
-    .education-card .result { margin: 8px 0 0; color: #34445a; font-size: .85rem; font-weight: 650; }
-    .skills { display: grid; gap: 12px; }
-    .skill-row { display: grid; grid-template-columns: 175px 1fr; gap: 15px; padding: 15px 18px; border: 1px solid var(--line); border-radius: 13px; background: var(--card); }
-    .skill-row strong { font-size: .85rem; }
-    .skill-row span { color: #5c6a7e; font-size: .87rem; }
-    .activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .activity-card { padding: 19px; }
-    .activity-card strong { display: block; font-size: .93rem; }
-    .activity-card p { margin: 5px 0 0; color: var(--muted); font-size: .84rem; }
     footer { display: flex; max-width: 1120px; justify-content: space-between; gap: 20px; margin: 0 auto; padding: 22px 24px 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
     footer a { color: #4659b9; text-decoration: none; }
     footer a:hover { text-decoration: underline; }
@@ -122,14 +109,11 @@
       .hero-copy { padding-top: 52px; }
       main { padding-inline: 16px; }
       .project-grid { grid-template-columns: 1fr; }
-      .education-grid { grid-template-columns: 1fr; }
-      .skill-row { grid-template-columns: 1fr; gap: 3px; }
       footer { padding-inline: 16px; }
     }
     @media (max-width: 500px) {
       .experience { padding: 19px; }
       .experience-top { flex-direction: column; gap: 8px; }
-      .activity-grid { grid-template-columns: 1fr; }
       .section-heading { align-items: flex-start; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -145,16 +129,13 @@
       <nav class="nav" aria-label="Main navigation">
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
-        <a href="#activities">Activities</a>
       </nav>
     </div>
     <div class="hero-copy">
       <div class="eyebrow">Portfolio &amp; online resume</div>
       <h1>Ram Gopal Chaudhari</h1>
-      <p class="role">Software Engineer · Electrical Engineering, IIT Delhi</p>
-      <p class="intro">I work across software engineering, design automation, and efficient machine learning. This site brings together my professional experience, academic projects, education, and technical skills.</p>
+      <p class="role">Software Engineer</p>
+      <p class="intro">I work across software engineering, design automation, and efficient machine learning. This site brings together my professional experience and selected academic projects.</p>
       <div class="contact" aria-label="Contact information">
         <a href="tel:+919373738617">+91 93737 38617</a>
         <a href="mailto:ramchaudhari923@gmail.com">ramchaudhari923@gmail.com</a>
@@ -269,56 +250,6 @@
             <li>Predicted player eliminations using custom Max Profit and Max Loss heaps to analyze outcomes in subsequent games.</li>
           </ul>
           <div class="tags"><span class="tag">Simulation</span><span class="tag">Binary trees</span><span class="tag">Heaps</span></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="education" aria-labelledby="education-title">
-      <div class="section-heading">
-        <div><div class="section-label">Academic background</div><h2 id="education-title">Education</h2></div>
-      </div>
-      <div class="education-grid">
-        <article class="education-card">
-          <h3>Indian Institute of Technology Delhi</h3>
-          <p class="meta">B.Tech in Electrical Engineering · New Delhi, India</p>
-          <p class="result">2021 – 2025 · CGPA: 7.46</p>
-        </article>
-        <article class="education-card">
-          <h3>Sarvodaya Sr. Sec. School</h3>
-          <p class="meta">CBSE (XII)</p>
-          <p class="result">2021 · 86%</p>
-        </article>
-        <article class="education-card">
-          <h3>St. Joseph’s Convent Sr. Sec. School</h3>
-          <p class="meta">CBSE (X)</p>
-          <p class="result">2019 · 95.2%</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="section-heading">
-        <div><div class="section-label">Tools of the trade</div><h2 id="skills-title">Technical Skills</h2></div>
-      </div>
-      <div class="skills">
-        <div class="skill-row"><strong>Programming languages</strong><span>C/C++, Python, MATLAB, Verilog, VHDL, Tcl</span></div>
-        <div class="skill-row"><strong>Version control</strong><span>Git, GitHub, Perforce</span></div>
-        <div class="skill-row"><strong>Tools &amp; software</strong><span>Vivado, Autodesk Inventor, LTSpice, LaTeX</span></div>
-      </div>
-    </section>
-
-    <section class="section" id="activities" aria-labelledby="activities-title">
-      <div class="section-heading">
-        <div><div class="section-label">Beyond engineering</div><h2 id="activities-title">Leadership &amp; Activities</h2></div>
-      </div>
-      <div class="activity-grid">
-        <article class="activity-card">
-          <strong>Maintenance Committee Member, Kumaon (BHM)</strong>
-          <p>Oversaw hostel maintenance and fund allocation · 2022–23</p>
-        </article>
-        <article class="activity-card">
-          <strong>Les Duels Interhostel Stage Play</strong>
-          <p>First Position &amp; Best Production · 2022–23</p>
         </article>
       </div>
     </section>
