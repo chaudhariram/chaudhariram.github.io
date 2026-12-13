@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a2b">
-  <meta name="description" content="A portfolio of selected projects in algorithms, data structures, compression, and game AI.">
+  <meta name="description" content="A portfolio of selected work in design automation, computer vision, algorithms, data structures, and game AI.">
   <title>Project Portfolio</title>
   <style>
     :root {
@@ -126,9 +126,9 @@
     <div class="hero-copy">
       <div class="eyebrow">Selected work</div>
       <h1>Ideas made precise.</h1>
-      <p class="intro">A collection of projects exploring efficient algorithms, expressive data structures, compression, and strategic game play.</p>
+      <p class="intro">A collection of work exploring design automation, efficient vision models, algorithms, data structures, and strategic game play.</p>
       <div class="hero-meta" aria-label="Portfolio topics">
-        <span>Algorithms</span><span>Data structures</span><span>Game AI</span>
+        <span>Engineering</span><span>Algorithms</span><span>Game AI</span>
       </div>
     </div>
   </header>
@@ -136,17 +136,34 @@
   <main id="projects">
     <div class="toolbar">
       <div class="filters" role="group" aria-label="Filter projects">
-        <button class="filter" type="button" data-filter="all" aria-pressed="true">All projects</button>
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All work</button>
+        <button class="filter" type="button" data-filter="work" aria-pressed="false">Professional work</button>
         <button class="filter" type="button" data-filter="algorithms" aria-pressed="false">Algorithms</button>
         <button class="filter" type="button" data-filter="structures" aria-pressed="false">Data structures</button>
         <button class="filter" type="button" data-filter="games" aria-pressed="false">Game AI</button>
       </div>
-      <span class="count" id="project-count" aria-live="polite">5 projects</span>
+      <span class="count" id="project-count" aria-live="polite">7 projects</span>
     </div>
 
-    <section class="grid" aria-label="Projects">
+    <section class="grid" aria-label="Projects and professional work">
+      <article class="project" data-category="work">
+        <div class="project-top"><span class="number">01 / DESIGN AUTOMATION</span><span class="icon" aria-hidden="true">⌘</span></div>
+        <h2>Design Automation &amp; Flow Efficiency</h2>
+        <p>Contributed to improving electronic design automation workflows, with a focus on runtime, memory efficiency, and simulation accuracy.</p>
+        <p class="detail">Explored parallel processing and memory-conscious data organization to improve flow performance, alongside refinements to simulation waveform generation.</p>
+        <div class="tags"><span class="tag">EDA</span><span class="tag">Performance</span><span class="tag">Parallel computing</span></div>
+      </article>
+
+      <article class="project" data-category="work">
+        <div class="project-top"><span class="number">02 / COMPUTER VISION</span><span class="icon" aria-hidden="true">◫</span></div>
+        <h2>Efficient Vision Model Optimization</h2>
+        <p>Explored ways to make computer vision models faster and more efficient while maintaining useful accuracy.</p>
+        <p class="detail">Work included model-compression approaches, resolution tuning, and GPU-conscious computation to improve inference speed and memory use.</p>
+        <div class="tags"><span class="tag">Computer vision</span><span class="tag">Model efficiency</span><span class="tag">GPU optimization</span></div>
+      </article>
+
       <article class="project" data-category="algorithms structures">
-        <div class="project-top"><span class="number">01 / NETWORKS</span><span class="icon" aria-hidden="true">↔</span></div>
+        <div class="project-top"><span class="number">03 / NETWORKS</span><span class="icon" aria-hidden="true">↔</span></div>
         <h2>Maximum-Capacity Network Paths</h2>
         <p>Finds the largest packet that can travel between two nodes in a bidirectional network where every link has a transfer limit.</p>
         <p class="detail">A max-heap variant of Dijkstra’s algorithm selects the path with the greatest bottleneck capacity, with O(m log m) running time.</p>
@@ -154,7 +171,7 @@
       </article>
 
       <article class="project" data-category="algorithms structures">
-        <div class="project-top"><span class="number">02 / SEARCH</span><span class="icon" aria-hidden="true">⌖</span></div>
+        <div class="project-top"><span class="number">04 / SEARCH</span><span class="icon" aria-hidden="true">⌖</span></div>
         <h2>Nearby-Point Search with Range Trees</h2>
         <p>Indexes points in 2D and 3D to answer nearby-point queries using Chebyshev distance and additional cost constraints.</p>
         <p class="detail">The 2D structure preprocesses n coordinates in O(n log n); binary search supports query response in O(m + (log n)²).</p>
@@ -162,7 +179,7 @@
       </article>
 
       <article class="project" data-category="algorithms structures">
-        <div class="project-top"><span class="number">03 / COMPRESSION</span><span class="icon" aria-hidden="true">Aa</span></div>
+        <div class="project-top"><span class="number">05 / COMPRESSION</span><span class="icon" aria-hidden="true">Aa</span></div>
         <h2>Lossless Text Compression</h2>
         <p>Compresses text using Huffman coding, assigning shorter bit sequences to more frequent characters.</p>
         <p class="detail">A min-heap builds the encoding tree; decompression reconstructs it to recover the original text. The project reported up to 45% size reduction on tested inputs.</p>
@@ -170,7 +187,7 @@
       </article>
 
       <article class="project" data-category="algorithms games">
-        <div class="project-top"><span class="number">04 / GAME AI</span><span class="icon" aria-hidden="true">◉</span></div>
+        <div class="project-top"><span class="number">06 / GAME AI</span><span class="icon" aria-hidden="true">◉</span></div>
         <h2>Othello Engine with Look-Ahead</h2>
         <p>Evaluates possible Othello moves by looking ahead multiple turns and choosing a promising strategy.</p>
         <p class="detail">Minimax models both players’ decisions; alpha-beta pruning cuts branches that cannot change the result, reducing the search effort.</p>
@@ -178,7 +195,7 @@
       </article>
 
       <article class="project" data-category="structures games">
-        <div class="project-top"><span class="number">05 / SIMULATION</span><span class="icon" aria-hidden="true">♠</span></div>
+        <div class="project-top"><span class="number">07 / SIMULATION</span><span class="icon" aria-hidden="true">♠</span></div>
         <h2>Poker Game Simulator</h2>
         <p>Simulates poker rounds while tracking changing game state and analyzing possible player eliminations.</p>
         <p class="detail">Four heaps are updated as play progresses; custom max-profit and max-loss heaps support outcome analysis, with a binary-tree-backed heap implementation.</p>
