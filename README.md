@@ -1,15 +1,15 @@
-# Project Portfolio
+# Ram Gopal Chaudhari — Portfolio
 
-A small, responsive static portfolio highlighting five projects in graph algorithms, computational geometry, lossless compression, game AI, and simulation. The site uses plain HTML, CSS, and JavaScript and is designed for GitHub Pages.
+A responsive, single-page portfolio and online resume built with plain HTML and CSS. It includes professional experience, academic projects, education, technical skills, and activities.
 
 ## Preview locally
 
 Open `index.html` in a browser.
 
-## Publish
+## GitHub Pages
 
 This repository is named `chaudhariram.github.io`, so GitHub Pages can serve the site at:
 
 https://chaudhariram.github.io/
 
-In the repository settings, open **Pages** and select **Deploy from a branch**, then choose `main` and `/ (root)` if Pages is not already enabled.
+If Pages is not enabled yet, open the repository **Settings → Pages**, choose **Deploy from a branch**, then select `main` and `/ (root)`.
