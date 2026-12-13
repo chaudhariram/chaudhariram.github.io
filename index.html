@@ -3,297 +3,464 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101a2b">
-  <meta name="description" content="Ram Gopal Chaudhari — Software Engineer. Professional experience and selected projects.">
-  <title>Ram Gopal Chaudhari | Portfolio</title>
+  <meta name="theme-color" content="#f4f6f1">
+  <meta name="description" content="Ram Gopal Chaudhari — Software Engineer working across software engineering, design automation, and efficient machine learning.">
+  <title>Ram Gopal Chaudhari | Software Engineer</title>
+  <script>document.documentElement.classList.add("js");</script>
   <style>
     :root {
       color-scheme: light;
-      --ink: #172338;
-      --muted: #64748b;
-      --paper: #f5f7fb;
-      --card: #fff;
-      --line: #e4e9f1;
-      --navy: #101a2b;
-      --blue: #5274f5;
-      --mint: #58d6b1;
-      --shadow: 0 16px 42px rgb(23 35 56 / 7%);
+      --ink: #17241d;
+      --muted: #68756c;
+      --paper: #f4f6f1;
+      --surface: #fff;
+      --line: #e1e7de;
+      --forest: #19382d;
+      --forest-deep: #10251e;
+      --lime: #d3f27a;
+      --green: #537c60;
+      --shadow: 0 18px 48px rgb(22 43 31 / 8%);
+      --content: 1160px;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
     body {
       margin: 0;
       background: var(--paper);
       color: var(--ink);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
-    .hero {
+    .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid rgb(225 231 222 / 82%);
+      background: rgb(244 246 241 / 88%);
+      backdrop-filter: blur(16px);
+    }
+    .header-inner { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); font-size: .88rem; font-weight: 760; letter-spacing: -.025em; text-decoration: none; }
+    .brand-mark { display: grid; width: 37px; height: 37px; place-items: center; border-radius: 12px; background: var(--forest); color: var(--lime); font-size: .72rem; letter-spacing: -.04em; }
+    .nav { display: flex; align-items: center; gap: 8px; }
+    .nav a { padding: 9px 13px; border-radius: 999px; color: #536157; font-size: .85rem; font-weight: 620; text-decoration: none; transition: background .2s ease, color .2s ease; }
+    .nav a:hover, .nav a[aria-current="location"] { background: #e8eee4; color: var(--forest); }
+    .header-contact { padding: 10px 16px; border-radius: 999px; background: var(--forest); color: #fff; font-size: .82rem; font-weight: 700; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+    .header-contact:hover { transform: translateY(-2px); background: #28523f; }
+
+    .hero { position: relative; overflow: hidden; padding: 82px 0 74px; }
+    .hero::before { position: absolute; top: -260px; right: -180px; width: 680px; height: 680px; border-radius: 50%; background: radial-gradient(circle, rgb(211 242 122 / 22%), rgb(211 242 122 / 0%) 68%); content: ""; pointer-events: none; }
+    .hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.13fr) minmax(340px, .87fr); align-items: center; gap: clamp(42px, 8vw, 110px); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0; color: var(--green); font-size: .73rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: #8daf55; box-shadow: 0 0 0 4px rgb(141 175 85 / 14%); }
+    h1 { max-width: 720px; margin: 19px 0 12px; font-size: clamp(3.2rem, 7.3vw, 6.15rem); font-weight: 760; letter-spacing: -.075em; line-height: .99; }
+    h1 span { color: var(--green); }
+    .hero-role { margin: 0; color: var(--forest); font-size: clamp(1.13rem, 2vw, 1.45rem); font-weight: 680; letter-spacing: -.03em; }
+    .hero-intro { max-width: 590px; margin: 19px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+    .hero-actions { display: flex; gap: 11px; flex-wrap: wrap; margin-top: 27px; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; padding: 0 17px; border: 1px solid transparent; border-radius: 999px; font-size: .87rem; font-weight: 720; text-decoration: none; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--forest); color: #fff; }
+    .button-primary:hover { background: #28523f; }
+    .button-secondary { border-color: #d5ded2; background: rgb(255 255 255 / 54%); color: var(--forest); }
+    .button-secondary:hover { border-color: #a9bba8; background: #fff; }
+    .hero-links { display: flex; gap: 9px 22px; flex-wrap: wrap; margin-top: 29px; }
+    .hero-links a { color: #5b6b5f; font-size: .82rem; font-weight: 620; text-decoration: none; text-underline-offset: 4px; }
+    .hero-links a:hover { color: var(--forest); text-decoration: underline; }
+    .hero-art {
       position: relative;
+      display: grid;
+      min-height: 416px;
       overflow: hidden;
-      padding: 22px max(24px, calc((100vw - 1120px) / 2)) 82px;
-      background: var(--navy);
-      color: #f8fafc;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 14%);
+      border-radius: 30px;
+      background:
+        radial-gradient(ellipse at 70% 8%, rgb(211 242 122 / 17%), transparent 35%),
+        linear-gradient(145deg, #244b3a, var(--forest-deep) 72%);
+      box-shadow: 0 30px 80px rgb(25 56 45 / 17%);
+      isolation: isolate;
     }
-    .hero::after {
-      position: absolute;
-      top: -225px;
-      right: -130px;
-      width: 580px;
-      height: 580px;
-      border: 1px solid rgb(88 214 177 / 20%);
-      border-radius: 50%;
-      box-shadow: 0 0 0 48px rgb(88 214 177 / 4%), 0 0 0 96px rgb(88 214 177 / 3%);
-      content: "";
-      pointer-events: none;
+    .hero-art::before { position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 4%) 1px, transparent 1px); background-size: 38px 38px; content: ""; mask-image: linear-gradient(to bottom, #000, transparent 90%); }
+    .art-caption { position: absolute; top: 25px; left: 27px; color: #c4d2c7; font-size: .68rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    .orbit { position: absolute; top: 46%; left: 50%; width: 270px; aspect-ratio: 1; border: 1px solid rgb(211 242 122 / 38%); border-radius: 50%; transform: translate(-50%, -50%); animation: orbit 32s linear infinite; }
+    .orbit::before, .orbit::after { position: absolute; border: 1px solid rgb(255 255 255 / 14%); border-radius: 50%; content: ""; }
+    .orbit::before { inset: 24px -24px; transform: rotate(55deg); }
+    .orbit::after { inset: -18px 34px; transform: rotate(-44deg); }
+    .orbit-two { width: 210px; border-color: rgb(255 255 255 / 18%); animation-direction: reverse; animation-duration: 39s; }
+    .orbit-two::before { inset: -30px 36px; border-color: rgb(211 242 122 / 30%); }
+    .orbit-two::after { display: none; }
+    .orbit-node { position: absolute; z-index: 2; display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgb(255 255 255 / 22%); border-radius: 14px; background: #234634; color: var(--lime); font-size: .72rem; font-weight: 800; box-shadow: 0 8px 22px rgb(0 0 0 / 15%); }
+    .node-one { top: 19%; left: 20%; }
+    .node-two { top: 29%; right: 15%; }
+    .node-three { right: 23%; bottom: 23%; }
+    .monogram { position: relative; z-index: 1; display: grid; width: 142px; height: 142px; place-items: center; border: 1px solid rgb(211 242 122 / 50%); border-radius: 50%; background: radial-gradient(circle at 35% 25%, #345c43, #18372b 72%); color: #f2f6ec; font-size: 2.5rem; font-weight: 760; letter-spacing: -.09em; box-shadow: 0 0 0 12px rgb(255 255 255 / 3%), 0 0 55px rgb(211 242 122 / 10%); }
+    .art-footer { position: absolute; right: 27px; bottom: 23px; left: 27px; display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid rgb(255 255 255 / 18%); padding-top: 15px; color: #c4d2c7; font-size: .67rem; font-weight: 720; letter-spacing: .09em; text-transform: uppercase; }
+    @keyframes orbit { to { rotate: 360deg; } }
+
+    main { padding-bottom: 84px; }
+    .section { margin-top: 48px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 24px; }
+    .section-kicker { margin: 0 0 7px; color: var(--green); font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .section-heading h2 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); font-weight: 740; letter-spacing: -.065em; line-height: 1.08; }
+    .section-heading p { max-width: 390px; margin: 0 0 2px; color: var(--muted); font-size: .88rem; }
+    .experience-list { display: grid; gap: 14px; }
+    .experience-card, .project-card { border: 1px solid var(--line); background: var(--surface); box-shadow: 0 8px 28px rgb(22 43 31 / 4%); transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
+    .experience-card { border-radius: 22px; }
+    .experience-card:hover, .experience-card[open], .project-card:hover, .project-card[open] { border-color: #bdcdb9; box-shadow: var(--shadow); }
+    .experience-card summary, .project-card summary { position: relative; display: block; cursor: pointer; list-style: none; }
+    .experience-card summary::-webkit-details-marker, .project-card summary::-webkit-details-marker { display: none; }
+    .experience-card summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "index side" "title side" "company side" "location side" "summary summary"; padding: 25px 28px 23px; }
+    .experience-index { grid-area: index; margin-bottom: 6px; color: #859287; font-size: .67rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .experience-card h3, .project-card h3 { margin: 0; color: var(--ink); font-size: 1.2rem; font-weight: 730; letter-spacing: -.035em; line-height: 1.3; }
+    .experience-card h3 { grid-area: title; }
+    .company { grid-area: company; margin-top: 5px; color: #4b7458; font-size: .91rem; font-weight: 700; }
+    .meta { grid-area: location; margin-top: 3px; color: var(--muted); font-size: .79rem; }
+    .experience-side { grid-area: side; display: flex; align-items: flex-end; flex-direction: column; gap: 14px; }
+    .date { padding: 6px 11px; border: 1px solid #e1eadc; border-radius: 999px; background: #f3f7ef; color: #49624d; font-size: .72rem; font-weight: 720; white-space: nowrap; }
+    .disclosure { display: inline-flex; align-items: center; gap: 8px; color: #718074; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+    .disclosure-icon { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid #dfe7dc; border-radius: 50%; color: var(--forest); font-size: 1rem; line-height: 1; transition: transform .25s ease, background .25s ease; }
+    .disclosure-close { display: none; }
+    details[open] .disclosure-icon { transform: rotate(45deg); background: #eef4e8; }
+    details[open] .disclosure-open { display: none; }
+    details[open] .disclosure-close { display: inline; }
+    .experience-summary { grid-area: summary; display: block; max-width: 760px; margin-top: 14px; color: var(--muted); font-size: .88rem; }
+    .detail-panel { display: block; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .4s ease, opacity .25s ease; }
+    .experience-card[open] .detail-panel, .experience-card:hover .detail-panel, .experience-card:focus-within .detail-panel,
+    .project-card[open] .detail-panel, .project-card:hover .detail-panel, .project-card:focus-within .detail-panel { max-height: 700px; opacity: 1; }
+    .experience-details { padding: 0 28px 24px; }
+    .experience-details ul, .project-details ul { display: grid; gap: 9px; margin: 0; padding: 17px 0 0 19px; border-top: 1px solid #edf0eb; color: #4f5c52; font-size: .85rem; }
+    .experience-details li::marker, .project-details li::marker { color: #7e9f64; }
+
+    .projects-section { margin-top: 76px; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
+    .project-card { display: flex; min-height: 258px; flex-direction: column; border-radius: 22px; }
+    .project-card:hover { transform: translateY(-4px); }
+    .project-card summary { display: flex; flex: 1; flex-direction: column; padding: 23px 24px 21px; }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .number { color: #879388; font-size: .66rem; font-weight: 800; letter-spacing: .13em; }
+    .project-icon { display: grid; width: 41px; height: 41px; place-items: center; border: 1px solid #e1e9dc; border-radius: 14px; background: #f4f7f0; color: #547a58; font-size: 1rem; font-weight: 750; }
+    .project-card h3 { margin-top: 18px; font-size: 1.14rem; }
+    .project-summary { margin: 9px 0 0; color: var(--muted); font-size: .84rem; }
+    .project-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 21px; color: #6a796d; font-size: .74rem; font-weight: 700; }
+    .project-details { padding: 0 24px 23px; }
+    .project-details ul { gap: 7px; font-size: .8rem; }
+    .tags { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 16px; }
+    .tag { padding: 4px 9px; border: 1px solid #e5ebe1; border-radius: 999px; background: #f7f9f5; color: #5b6d5e; font-size: .65rem; font-weight: 680; }
+
+    .closing { display: flex; align-items: center; justify-content: space-between; gap: 26px; margin-top: 74px; padding: 30px 34px; border-radius: 24px; background: var(--forest); color: #f5f8f2; }
+    .closing h2 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.8rem); letter-spacing: -.045em; }
+    .closing p { margin: 5px 0 0; color: #c6d6c9; font-size: .87rem; }
+    .closing .button { flex: 0 0 auto; background: var(--lime); color: var(--forest-deep); }
+    .closing .button:hover { background: #e0f89a; }
+    footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 25px 0 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: .77rem; }
+    footer a { color: var(--forest); font-weight: 680; text-decoration: none; }
+    footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid #8caa5d; outline-offset: 4px; }
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s cubic-bezier(.2, .75, .25, 1); }
+    .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 850px) {
+      .hero { padding: 60px 0 56px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 42px; }
+      .hero-copy { max-width: 680px; }
+      .hero-art { min-height: 340px; }
+      .orbit { width: 230px; }
+      .orbit-two { width: 180px; }
+      .projects-section { margin-top: 62px; }
     }
-    .topline, .hero-copy { position: relative; z-index: 1; }
-    .topline { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .mark { color: var(--mint); font-size: .85rem; font-weight: 800; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
-    .nav { display: flex; gap: 24px; flex-wrap: wrap; }
-    .nav a, .toplink { color: #c3ccda; font-size: .84rem; text-decoration: none; }
-    .nav a:hover, .toplink:hover { color: white; }
-    .hero-copy { max-width: 760px; padding-top: 78px; }
-    .eyebrow { color: var(--mint); font-size: .76rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
-    h1 { margin: 12px 0 10px; font-size: clamp(2.7rem, 7vw, 5.3rem); letter-spacing: -.065em; line-height: 1.04; }
-    .role { margin: 0; color: #d7dfeb; font-size: clamp(1.05rem, 2.5vw, 1.35rem); }
-    .intro { max-width: 650px; margin: 18px 0 0; color: #b7c3d6; font-size: 1rem; }
-    .contact { display: flex; gap: 10px 20px; flex-wrap: wrap; margin-top: 25px; }
-    .contact a { color: #f8fafc; font-size: .9rem; text-decoration: none; }
-    .contact a:hover { color: var(--mint); text-decoration: underline; text-underline-offset: 4px; }
-    .hero-meta { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 26px; }
-    .hero-meta span { padding: 6px 11px; border: 1px solid rgb(255 255 255 / 15%); border-radius: 99px; color: #d7dfeb; font-size: .75rem; }
-    main { max-width: 1120px; margin: -34px auto 0; padding: 0 24px 64px; position: relative; z-index: 2; }
-    .section { margin-bottom: 48px; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
-    .section-heading h2 { margin: 0; font-size: 1.45rem; letter-spacing: -.035em; }
-    .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: .86rem; }
-    .section-label { color: #8290a4; font-size: .7rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
-    .experience-list { display: grid; gap: 16px; }
-    .experience, .project {
-      border: 1px solid var(--line);
-      border-radius: 17px;
-      background: var(--card);
-      box-shadow: var(--shadow);
+    @media (max-width: 620px) {
+      html { scroll-padding-top: 84px; }
+      .wrap { width: min(var(--content), calc(100% - 32px)); }
+      .header-inner { min-height: 68px; gap: 10px; }
+      .brand { gap: 8px; font-size: .78rem; }
+      .brand-mark { width: 33px; height: 33px; }
+      .nav { gap: 1px; }
+      .nav a { padding: 8px 9px; font-size: .75rem; }
+      .header-contact { padding: 9px 12px; font-size: .75rem; }
+      .hero { padding: 50px 0 46px; }
+      h1 { font-size: clamp(3rem, 13vw, 4.7rem); }
+      .hero-intro { font-size: .92rem; }
+      .hero-art { min-height: 300px; border-radius: 24px; }
+      .orbit { width: 205px; }
+      .orbit-two { width: 160px; }
+      .monogram { width: 112px; height: 112px; font-size: 2rem; }
+      .node-one { top: 18%; left: 13%; }
+      .node-two { top: 26%; right: 12%; }
+      .node-three { right: 17%; bottom: 20%; }
+      .section { margin-top: 39px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+      .section-heading p { font-size: .82rem; }
+      .experience-card summary { grid-template-columns: minmax(0, 1fr); grid-template-areas: "index" "title" "company" "location" "side" "summary"; padding: 21px 19px; }
+      .experience-side { align-items: center; flex-direction: row; justify-content: space-between; margin-top: 13px; }
+      .experience-details { padding: 0 19px 20px; }
+      .experience-details ul { font-size: .81rem; }
+      .project-grid { grid-template-columns: 1fr; gap: 13px; }
+      .project-card { min-height: 0; }
+      .project-card summary { padding: 21px 20px; }
+      .project-details { padding: 0 20px 21px; }
+      .project-details ul { font-size: .78rem; }
+      .projects-section { margin-top: 56px; }
+      .closing { align-items: flex-start; flex-direction: column; padding: 25px 22px; }
+      footer { align-items: flex-start; flex-direction: column; gap: 8px; }
     }
-    .experience { padding: 24px 26px; }
-    .experience-top { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
-    .experience h3 { margin: 0; font-size: 1.08rem; letter-spacing: -.02em; }
-    .company { margin: 3px 0 0; color: #4b5fc0; font-weight: 700; }
-    .meta { margin: 2px 0 0; color: var(--muted); font-size: .84rem; }
-    .date { flex: 0 0 auto; padding: 5px 10px; border-radius: 99px; background: #eef1ff; color: #4659b9; font-size: .75rem; font-weight: 700; }
-    .experience-summary, .project-summary { margin: 12px 0 0; color: var(--muted); font-size: .88rem; }
-    .experience-details, .project-details {
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      pointer-events: none;
-      transition: max-height .35s ease, opacity .2s ease;
-    }
-    .experience:hover .experience-details, .experience:focus-within .experience-details,
-    .project:hover .project-details, .project:focus-within .project-details {
-      max-height: 1000px;
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .experience ul { display: grid; gap: 7px; margin: 17px 0 0; padding-left: 19px; color: #475569; font-size: .9rem; }
-    .experience li::marker { color: var(--blue); }
-    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .project { display: flex; min-height: 278px; flex-direction: column; padding: 22px; transition: transform .2s ease, box-shadow .2s ease; }
-    .project:hover { transform: translateY(-3px); box-shadow: 0 20px 48px rgb(23 35 56 / 11%); }
-    .project-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .number { color: #8997aa; font-size: .7rem; font-weight: 750; letter-spacing: .1em; }
-    .icon { display: grid; width: 39px; height: 39px; flex: 0 0 auto; place-items: center; border-radius: 12px; background: #eef1ff; color: var(--blue); font-size: 1.1rem; font-weight: 700; }
-    .project h3 { margin: 14px 0 2px; font-size: 1.1rem; letter-spacing: -.025em; line-height: 1.35; }
-    .project-meta { margin: 0 0 10px !important; color: #7a8799 !important; font-size: .75rem !important; }
-    .project p { margin: 0; color: var(--muted); font-size: .86rem; }
-    .project ul { display: grid; gap: 5px; margin: 10px 0 0; padding-left: 17px; color: #475569; font-size: .82rem; }
-    .project li::marker { color: var(--blue); }
-    .project-details { display: flex; flex-direction: column; }
-    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 18px; }
-    .tag { padding: 4px 8px; border-radius: 7px; background: #f0f3f8; color: #5b687c; font-size: .68rem; font-weight: 650; }
-    footer { display: flex; max-width: 1120px; justify-content: space-between; gap: 20px; margin: 0 auto; padding: 22px 24px 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
-    footer a { color: #4659b9; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-    :focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
-    @media (max-width: 760px) {
-      .hero { padding: 20px 20px 70px; }
-      .topline { align-items: flex-start; flex-direction: column; }
-      .nav { gap: 14px; }
-      .hero-copy { padding-top: 52px; }
-      main { padding-inline: 16px; }
-      .project-grid { grid-template-columns: 1fr; }
-      footer { padding-inline: 16px; }
-    }
-    @media (max-width: 500px) {
-      .experience { padding: 19px; }
-      .experience-top { flex-direction: column; gap: 8px; }
-      .section-heading { align-items: flex-start; flex-direction: column; }
+    @media (max-width: 390px) {
+      .brand-name { display: none; }
+      .nav a { padding-inline: 7px; }
+      .header-contact { padding-inline: 10px; }
+      .hero-links { gap: 10px 15px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .js .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
-  <header class="hero" id="top">
-    <div class="topline">
-      <a class="mark" href="#top">RGC / Portfolio</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Ram Gopal Chaudhari, back to top">
+        <span class="brand-mark" aria-hidden="true">RGC</span>
+        <span class="brand-name">Ram Gopal Chaudhari</span>
+      </a>
       <nav class="nav" aria-label="Main navigation">
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
       </nav>
-    </div>
-    <div class="hero-copy">
-      <div class="eyebrow">Portfolio &amp; online resume</div>
-      <h1>Ram Gopal Chaudhari</h1>
-      <p class="role">Software Engineer</p>
-      <p class="intro">I work across software engineering, design automation, and efficient machine learning. This site brings together my professional experience and selected academic projects.</p>
-      <div class="contact" aria-label="Contact information">
-        <a href="tel:+919373738617">+91 93737 38617</a>
-        <a href="mailto:ramchaudhari923@gmail.com">ramchaudhari923@gmail.com</a>
-        <a href="https://www.linkedin.com/in/ram-chaudhari-2467b3223" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="hero-meta" aria-label="Areas of focus">
-        <span>Software engineering</span><span>EDA &amp; design automation</span><span>Algorithms</span><span>Machine learning</span>
-      </div>
+      <a class="header-contact" href="mailto:ramchaudhari923@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
-  <main>
-    <section class="section" id="experience" aria-labelledby="experience-title">
-      <div class="section-heading">
-        <div><div class="section-label">Professional background</div><h2 id="experience-title">Experience</h2><p>Hover or focus a role to see the full details.</p></div>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Portfolio &amp; online resume</p>
+          <h1 id="hero-title">Ram Gopal <span>Chaudhari.</span></h1>
+          <p class="hero-role">Software Engineer</p>
+          <p class="hero-intro">I work across software engineering, design automation, and efficient machine learning. This site brings together my professional experience and selected academic projects.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#experience">Explore my work <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="mailto:ramchaudhari923@gmail.com">Let's connect <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-links" aria-label="Contact links">
+            <a href="tel:+919373738617">+91 93737 38617</a>
+            <a href="mailto:ramchaudhari923@gmail.com">ramchaudhari923@gmail.com</a>
+            <a href="https://www.linkedin.com/in/ram-chaudhari-2467b3223" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-art reveal" role="img" aria-label="Abstract orbital illustration representing software engineering, design automation, algorithms, and machine learning">
+          <span class="art-caption">A little about my focus</span>
+          <span class="orbit" aria-hidden="true"></span>
+          <span class="orbit orbit-two" aria-hidden="true"></span>
+          <span class="orbit-node node-one" aria-hidden="true">EDA</span>
+          <span class="orbit-node node-two" aria-hidden="true">ML</span>
+          <span class="orbit-node node-three" aria-hidden="true">ALG</span>
+          <span class="monogram" aria-hidden="true">RGC</span>
+          <span class="art-footer"><span>Software engineering</span><span>Design · Systems · Intelligence</span></span>
+        </div>
       </div>
-      <div class="experience-list">
-        <article class="experience" tabindex="0">
-          <div class="experience-top">
-            <div>
+    </section>
+
+    <div class="wrap">
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker">01 / Professional background</p>
+            <h2 id="experience-title">Experience</h2>
+          </div>
+          <p>Two roles, a lot of systems thinking. Hover for a quick look, or select a card to keep the details open.</p>
+        </div>
+        <div class="experience-list">
+          <details class="experience-card reveal">
+            <summary>
+              <span class="experience-index">01 · Current role</span>
+              <span class="experience-side">
+                <span class="date">May 2025 – Present</span>
+                <span class="disclosure"><span class="disclosure-label"><span class="disclosure-open">Explore role</span><span class="disclosure-close">Close details</span></span><span class="disclosure-icon" aria-hidden="true">+</span></span>
+              </span>
               <h3>Software Engineer</h3>
-              <p class="company">Cadence Design Systems</p>
-              <p class="meta">Noida, Uttar Pradesh, India</p>
+              <span class="company">Cadence Design Systems</span>
+              <span class="meta">Noida, Uttar Pradesh, India</span>
+              <span class="experience-summary">Improving FPGA implementation flows, memory efficiency, and timing estimation.</span>
+            </summary>
+            <div class="detail-panel experience-details">
+              <ul>
+                <li>Experimented with faster place-and-route for SLR-partitioned designs by performing PNR in parallel across SLRs using Vivado.</li>
+                <li>Created an SDC database that stores SDC attributes for netlist objects, bidirectionally linked to netlist objects for memory- and time-efficient lookup throughout the flow.</li>
+                <li>Improved peak memory during compile in memory-partitioning code by introducing multithreading.</li>
+                <li>Recreated the CAKE logic to generate simulation waveforms for correct MCP estimation using Bresenham’s line-drawing algorithm.</li>
+              </ul>
             </div>
-            <span class="date">May 2025 – Present</span>
-          </div>
-          <p class="experience-summary">Improving FPGA implementation flows, memory efficiency, and timing estimation.</p>
-          <div class="experience-details">
-            <ul>
-              <li>Experimented with faster place-and-route for SLR-partitioned designs by performing PNR in parallel across SLRs using Vivado.</li>
-              <li>Created an SDC database that stores SDC attributes for netlist objects, bidirectionally linked to netlist objects for memory- and time-efficient lookup throughout the flow.</li>
-              <li>Improved peak memory during compile in memory-partitioning code by introducing multithreading.</li>
-              <li>Recreated the CAKE logic to generate simulation waveforms for correct MCP estimation using Bresenham’s line-drawing algorithm.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="experience" tabindex="0">
-          <div class="experience-top">
-            <div>
+          </details>
+          <details class="experience-card reveal">
+            <summary>
+              <span class="experience-index">02 · Internship</span>
+              <span class="experience-side">
+                <span class="date">May 2024 – Jul 2024</span>
+                <span class="disclosure"><span class="disclosure-label"><span class="disclosure-open">Explore role</span><span class="disclosure-close">Close details</span></span><span class="disclosure-icon" aria-hidden="true">+</span></span>
+              </span>
               <h3>Summer Intern</h3>
-              <p class="company">Samsung R&amp;D Institute</p>
-              <p class="meta">Bangalore, India</p>
+              <span class="company">Samsung R&amp;D Institute</span>
+              <span class="meta">Bangalore, India</span>
+              <span class="experience-summary">Optimized computer-vision models for faster, more efficient inference.</span>
+            </summary>
+            <div class="detail-panel experience-details">
+              <ul>
+                <li>Optimized ResNet18 using Tucker/CP decomposition, cutting parameters and reducing test time by 40%.</li>
+                <li>Developed training-free optimizations for vision models, improving speed and accuracy via resolution fine-tuning.</li>
+                <li>Applied GPU-aware techniques—including fused softmax and I/O-aware tiling—to boost speed and memory efficiency.</li>
+              </ul>
             </div>
-            <span class="date">May 2024 – Jul 2024</span>
-          </div>
-          <p class="experience-summary">Optimized computer-vision models for faster, more efficient inference.</p>
-          <div class="experience-details">
-            <ul>
-              <li>Optimized ResNet18 using Tucker/CP decomposition, cutting parameters and reducing test time by 40%.</li>
-              <li>Developed training-free optimizations for vision models, improving speed and accuracy via resolution fine-tuning.</li>
-              <li>Applied GPU-aware techniques—including fused softmax and I/O-aware tiling—to boost speed and memory efficiency.</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </section>
+          </details>
+        </div>
+      </section>
 
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading">
-        <div><div class="section-label">Selected academic work</div><h2 id="projects-title">Projects</h2><p>Hover or focus a project to see the full details.</p></div>
-      </div>
-      <div class="project-grid">
-        <article class="project" tabindex="0">
-          <div class="project-top"><span class="number">01 / NETWORKS</span><span class="icon" aria-hidden="true">↔</span></div>
-          <h3>File Transmission Through a Nodal Network</h3>
-          <p class="project-summary">Finds the largest packet that can pass through a capacity-limited network.</p>
-          <div class="project-details">
-            <p class="project-meta">Prof. Naveen Garg · Aug – Nov 2022</p>
-            <ul>
-              <li>Analyzed a bidirectional graph network of m links, each with a specific maximum transfer-size capacity.</li>
-              <li>Developed an efficient method to determine the maximum packet size transferable from a source to a target node.</li>
-              <li>Modified Dijkstra’s shortest-path algorithm with a max-heap to compute maximum packet size in O(m log m) time.</li>
-            </ul>
-            <div class="tags"><span class="tag">Graph algorithms</span><span class="tag">Dijkstra</span><span class="tag">Max-heap</span></div>
+      <section class="section projects-section" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker">02 / Selected academic work</p>
+            <h2 id="projects-title">Projects</h2>
           </div>
-        </article>
+          <p>A few things I've built across algorithms, data structures, and strategic game play. Select any project to dig deeper.</p>
+        </div>
+        <div class="project-grid">
+          <details class="project-card reveal">
+            <summary>
+              <span class="project-top"><span class="number">01 / NETWORKS</span><span class="project-icon" aria-hidden="true">↔</span></span>
+              <h3>File Transmission Through a Nodal Network</h3>
+              <p class="project-summary">Finds the largest packet that can pass through a capacity-limited network.</p>
+              <span class="project-cta"><span>Prof. Naveen Garg · Aug – Nov 2022</span><span class="disclosure"><span class="disclosure-label"><span class="disclosure-open">View project</span><span class="disclosure-close">Close project</span></span><span class="disclosure-icon" aria-hidden="true">+</span></span></span>
+            </summary>
+            <div class="detail-panel project-details">
+              <ul>
+                <li>Analyzed a bidirectional graph network of m links, each with a specific maximum transfer-size capacity.</li>
+                <li>Developed an efficient method to determine the maximum packet size transferable from a source to a target node.</li>
+                <li>Modified Dijkstra’s shortest-path algorithm with a max-heap to compute maximum packet size in O(m log m) time.</li>
+              </ul>
+              <div class="tags"><span class="tag">Graph algorithms</span><span class="tag">Dijkstra</span><span class="tag">Max-heap</span></div>
+            </div>
+          </details>
 
-        <article class="project" tabindex="0">
-          <div class="project-top"><span class="number">02 / COMPUTATIONAL GEOMETRY</span><span class="icon" aria-hidden="true">⌖</span></div>
-          <h3>Search Nearby Points Using 2D/3D Range Tree</h3>
-          <p class="project-summary">Uses 2D and 3D range trees to answer spatial proximity queries efficiently.</p>
-          <div class="project-details">
-            <p class="project-meta">Prof. Naveen Garg · Aug – Nov 2022</p>
-            <ul>
-              <li>Developed a 2D range tree to preprocess n input coordinates in O(n log n) time for Chebyshev-distance queries.</li>
-              <li>Used binary search on the range tree to optimize query response to O(m + (log n)<sup>2</sup>), surpassing KD-tree performance.</li>
-              <li>Revamped the system with a 3D range tree, integrating cost constraints to elevate search capability and functionality.</li>
-            </ul>
-            <div class="tags"><span class="tag">Range trees</span><span class="tag">Computational geometry</span><span class="tag">2D / 3D</span></div>
-          </div>
-        </article>
+          <details class="project-card reveal">
+            <summary>
+              <span class="project-top"><span class="number">02 / COMPUTATIONAL GEOMETRY</span><span class="project-icon" aria-hidden="true">⌖</span></span>
+              <h3>Search Nearby Points Using 2D/3D Range Tree</h3>
+              <p class="project-summary">Uses 2D and 3D range trees to answer spatial proximity queries efficiently.</p>
+              <span class="project-cta"><span>Prof. Naveen Garg · Aug – Nov 2022</span><span class="disclosure"><span class="disclosure-label"><span class="disclosure-open">View project</span><span class="disclosure-close">Close project</span></span><span class="disclosure-icon" aria-hidden="true">+</span></span></span>
+            </summary>
+            <div class="detail-panel project-details">
+              <ul>
+                <li>Developed a 2D range tree to preprocess n input coordinates in O(n log n) time for Chebyshev-distance queries.</li>
+                <li>Used binary search on the range tree to optimize query response to O(m + (log n)<sup>2</sup>), surpassing KD-tree performance.</li>
+                <li>Revamped the system with a 3D range tree, integrating cost constraints to elevate search capability and functionality.</li>
+              </ul>
+              <div class="tags"><span class="tag">Range trees</span><span class="tag">Computational geometry</span><span class="tag">2D / 3D</span></div>
+            </div>
+          </details>
 
-        <article class="project" tabindex="0">
-          <div class="project-top"><span class="number">03 / COMPRESSION</span><span class="icon" aria-hidden="true">Aa</span></div>
-          <h3>Text File Compression and Decompression</h3>
-          <p class="project-summary">A Huffman-based compressor that reduced text file sizes by 45%.</p>
-          <div class="project-details">
-            <p class="project-meta">Huffman Coding · Sep – Nov 2023</p>
-            <ul>
-              <li>Implemented Huffman coding with a min-heap for text compression, achieving 45% size reduction and O(n log n) complexity.</li>
-              <li>Developed a decompression algorithm by reconstructing the Huffman tree, ensuring accurate and lossless data retrieval.</li>
-              <li>Optimized compression and decompression processes for efficiency and accuracy, maintaining data integrity throughout.</li>
-            </ul>
-            <div class="tags"><span class="tag">Huffman coding</span><span class="tag">Min-heap</span><span class="tag">Lossless compression</span></div>
-          </div>
-        </article>
+          <details class="project-card reveal">
+            <summary>
+              <span class="project-top"><span class="number">03 / COMPRESSION</span><span class="project-icon" aria-hidden="true">Aa</span></span>
+              <h3>Text File Compression and Decompression</h3>
+              <p class="project-summary">A Huffman-based compressor that reduced text file sizes by 45%.</p>
+              <span class="project-cta"><span>Huffman Coding · Sep – Nov 2023</span><span class="disclosure"><span class="disclosure-label"><span class="disclosure-open">View project</span><span class="disclosure-close">Close project</span></span><span class="disclosure-icon" aria-hidden="true">+</span></span></span>
+            </summary>
+            <div class="detail-panel project-details">
+              <ul>
+                <li>Implemented Huffman coding with a min-heap for text compression, achieving 45% size reduction and O(n log n) complexity.</li>
+                <li>Developed a decompression algorithm by reconstructing the Huffman tree, ensuring accurate and lossless data retrieval.</li>
+                <li>Optimized compression and decompression processes for efficiency and accuracy, maintaining data integrity throughout.</li>
+              </ul>
+              <div class="tags"><span class="tag">Huffman coding</span><span class="tag">Min-heap</span><span class="tag">Lossless compression</span></div>
+            </div>
+          </details>
 
-        <article class="project" tabindex="0">
-          <div class="project-top"><span class="number">04 / GAME AI</span><span class="icon" aria-hidden="true">◉</span></div>
-          <h3>Othello Engine Using Look-Ahead Algorithms</h3>
-          <p class="project-summary">An Othello engine that searches ahead to choose strong moves.</p>
-          <div class="project-details">
-            <p class="project-meta">Profs. Keerti Choudhary &amp; Huzur Saran · Jan – May 2023</p>
-            <ul>
-              <li>Used a decision-tree-based algorithm to look ahead k moves and find the best move.</li>
-              <li>Simulated Othello games where both players make optimal moves while thinking ahead k moves to predict the winner.</li>
-              <li>Optimized the minimax algorithm using alpha-beta pruning to decrease search-tree nodes.</li>
-            </ul>
-            <div class="tags"><span class="tag">Minimax</span><span class="tag">Alpha-beta pruning</span><span class="tag">Decision trees</span></div>
-          </div>
-        </article>
+          <details class="project-card reveal">
+            <summary>
+              <span class="project-top"><span class="number">04 / GAME AI</span><span class="project-icon" aria-hidden="true">◉</span></span>
+              <h3>Othello Engine Using Look-Ahead Algorithms</h3>
+              <p class="project-summary">An Othello engine that searches ahead to choose strong moves.</p>
+              <span class="project-cta"><span>Profs. Keerti Choudhary &amp; Huzur Saran · Jan – May 2023</span><span class="disclosure"><span class="disclosure-label"><span class="disclosure-open">View project</span><span class="disclosure-close">Close project</span></span><span class="disclosure-icon" aria-hidden="true">+</span></span></span>
+            </summary>
+            <div class="detail-panel project-details">
+              <ul>
+                <li>Used a decision-tree-based algorithm to look ahead k moves and find the best move.</li>
+                <li>Simulated Othello games where both players make optimal moves while thinking ahead k moves to predict the winner.</li>
+                <li>Optimized the minimax algorithm using alpha-beta pruning to decrease search-tree nodes.</li>
+              </ul>
+              <div class="tags"><span class="tag">Minimax</span><span class="tag">Alpha-beta pruning</span><span class="tag">Decision trees</span></div>
+            </div>
+          </details>
 
-        <article class="project" tabindex="0">
-          <div class="project-top"><span class="number">05 / SIMULATION</span><span class="icon" aria-hidden="true">♠</span></div>
-          <h3>Poker Game Simulator</h3>
-          <p class="project-summary">Simulates poker rounds with heaps to track the game state and predict eliminations.</p>
-          <div class="project-details">
-            <p class="project-meta">Profs. Keerti Choudhary &amp; Huzur Saran · Jan – May 2023</p>
-            <ul>
-              <li>Developed an auxiliary max-heap using a binary tree and array for O(log n) update, delete, and retrieval operations.</li>
-              <li>Simulated poker gameplay using four heaps, dynamically updating them after each game to reflect game state.</li>
-              <li>Predicted player eliminations using custom Max Profit and Max Loss heaps to analyze outcomes in subsequent games.</li>
-            </ul>
-            <div class="tags"><span class="tag">Simulation</span><span class="tag">Binary trees</span><span class="tag">Heaps</span></div>
-          </div>
-        </article>
-      </div>
-    </section>
+          <details class="project-card reveal">
+            <summary>
+              <span class="project-top"><span class="number">05 / SIMULATION</span><span class="project-icon" aria-hidden="true">♠</span></span>
+              <h3>Poker Game Simulator</h3>
+              <p class="project-summary">Simulates poker rounds with heaps to track the game state and predict eliminations.</p>
+              <span class="project-cta"><span>Profs. Keerti Choudhary &amp; Huzur Saran · Jan – May 2023</span><span class="disclosure"><span class="disclosure-label"><span class="disclosure-open">View project</span><span class="disclosure-close">Close project</span></span><span class="disclosure-icon" aria-hidden="true">+</span></span></span>
+            </summary>
+            <div class="detail-panel project-details">
+              <ul>
+                <li>Developed an auxiliary max-heap using a binary tree and array for O(log n) update, delete, and retrieval operations.</li>
+                <li>Simulated poker gameplay using four heaps, dynamically updating them after each game to reflect game state.</li>
+                <li>Predicted player eliminations using custom Max Profit and Max Loss heaps to analyze outcomes in subsequent games.</li>
+              </ul>
+              <div class="tags"><span class="tag">Simulation</span><span class="tag">Binary trees</span><span class="tag">Heaps</span></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="closing reveal" aria-labelledby="closing-title">
+        <div>
+          <h2 id="closing-title">Have a good problem to solve?</h2>
+          <p>Reach out and let's talk about software, systems, and ideas.</p>
+        </div>
+        <a class="button" href="mailto:ramchaudhari923@gmail.com">Email Ram <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <footer>
+        <span>Ram Gopal Chaudhari · Portfolio &amp; online resume</span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </div>
   </main>
 
-  <footer>
-    <span>Ram Gopal Chaudhari · Portfolio &amp; online resume</span>
-    <a href="#top">Back to top ↑</a>
-  </footer>
+  <script>
+    const revealItems = document.querySelectorAll(".reveal");
+    const sections = document.querySelectorAll("#experience, #projects");
+    const navLinks = document.querySelectorAll(".nav a");
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach((item) => revealObserver.observe(item));
+
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navLinks.forEach((link) => {
+              if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "location");
+              else link.removeAttribute("aria-current");
+            });
+          }
+        });
+      }, { rootMargin: "-35% 0px -55% 0px" });
+      sections.forEach((section) => sectionObserver.observe(section));
+    } else {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+    }
+  </script>
 </body>
 </html>
